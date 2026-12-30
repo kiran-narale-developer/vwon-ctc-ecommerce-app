@@ -65,7 +65,7 @@ npm run lint
 npm run build
 ```
 
-GitHub Actions runs the same install, lint, and build steps on pull requests.
+GitHub Actions runs the same install, lint, and build steps on pull requests. CI currently uses the repository self-hosted Windows runner labelled `vwon-ctc`, because GitHub-hosted runners are blocked by the account billing lock. The runner PC must be on and listening for jobs.
 
 ## Environment variables
 

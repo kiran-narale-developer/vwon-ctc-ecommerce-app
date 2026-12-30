@@ -9,7 +9,7 @@ on:
 jobs:
   lint-and-build:
     name: Install, lint, and build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64, vwon-ctc]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

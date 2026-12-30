@@ -127,6 +127,16 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 
 **Consequences:** If official Vwon CTC logo files are supplied later, they can replace the temporary mark.
 
+## ADR-014 CI uses a self-hosted Windows runner
+
+**Status:** Accepted
+
+**Context:** GitHub-hosted Actions jobs stayed queued because the account has a `$0` Actions budget marked usage blocked, and changing that budget asks for a payment method. The repository was made public so standard hosted runners could run for free, but jobs still did not start.
+
+**Decision:** Pull request and `main` CI run on a repository self-hosted Windows runner labelled `vwon-ctc`. Fork pull request workflows require maintainer approval for all external contributors.
+
+**Consequences:** CI is free and does not need a payment method. The runner PC must stay on. Self-hosted runners on a public repository are higher risk, so outside pull requests must not run until a maintainer approves them.
+
 ## ADR-012 Current Supabase API key names
 
 **Status:** Accepted
