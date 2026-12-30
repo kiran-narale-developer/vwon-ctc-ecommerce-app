@@ -4,7 +4,7 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-001 foundation.** The JavaScript Next.js App Router app, lint/build scripts, environment placeholders, and CI skeleton are in place. Login and shopping stories come next.
+**Current status: US-002 shared layout.** Header, footer, design tokens, accessibility baseline, and the login visual shell are in place. Working authentication arrives in US-003.
 
 ## What this project includes
 
@@ -84,4 +84,4 @@ Playwright and unit/API tests arrive in later stories. US-001 evidence is lint a
 
 ## Next step
 
-US-002: responsive shared layout, header, footer, design tokens, and accessibility baseline.
+US-003: Supabase authentication, student login, logout, and protected routes.

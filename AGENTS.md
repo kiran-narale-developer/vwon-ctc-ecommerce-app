@@ -8,7 +8,7 @@ Build and maintain the Vwon CTC E-commerce App as a realistic, training-safe pra
 
 ## Current phase
 
-US-001 foundation is in place: JavaScript Next.js App Router, lint/build, `.env.example`, and CI skeleton. Implement one user story per branch and one pull request per story. Do not start US-002 until it is approved.
+US-002 shared layout is in place. Implement one user story per branch and one pull request per story. Do not start US-003 until it is approved.
 
 ## Language and stack
 
