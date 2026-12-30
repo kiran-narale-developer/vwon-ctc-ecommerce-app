@@ -1,0 +1,125 @@
+# Architecture decision records
+
+These decisions were locked in Phase 0. Later stories may amend them only with a documented reason.
+
+## ADR-001 Guest access is login-walled
+
+**Status:** Accepted
+
+**Context:** The product spec allowed guest browsing. Training uses 30 named student accounts and a post-login home page.
+
+**Decision:** Guests may open only `/login` and public error pages. Catalogue, cart, checkout, and orders require authentication.
+
+**Consequences:** No guest cart and no cart-merge behaviour. Unauthenticated requests to shop routes redirect to `/login`. Authorization tests cover guest access as a negative case.
+
+## ADR-002 JavaScript is the application language
+
+**Status:** Accepted
+
+**Context:** Learners are practising JavaScript. `create-next-app` defaults to TypeScript.
+
+**Decision:** Application code uses `.js` and `.jsx`. Use `jsconfig.json` for path aliases. TypeScript needs explicit later approval.
+
+**Consequences:** US-001 must scaffold JavaScript rather than accepting Next.js TypeScript defaults.
+
+## ADR-003 Local-first until cloud accounts exist
+
+**Status:** Accepted
+
+**Context:** Supabase, GitHub, and Vercel were not ready at discovery.
+
+**Decision:** Document architecture now. Implement US-001 and US-002 locally. Do not claim auth, RLS, CI remote checks, or QA deployment complete until the required services exist.
+
+**Consequences:** US-003 is blocked on a Supabase project or a documented local Supabase setup. US-019 is blocked on GitHub and Vercel.
+
+## ADR-004 Username login with synthetic emails
+
+**Status:** Accepted
+
+**Context:** The login UX requires usernames. Supabase Auth requires email identifiers.
+
+**Decision:** Map `UsernameN` to `usernameN@students.vwonctc.training`. Students never need to type the synthetic email. Only the 30 provisioned student usernames are accepted in the training environment.
+
+**Consequences:** Provisioning scripts create Auth users with those emails. The instructor CSV lists account number, username, and password, not the synthetic email as the login identifier. The mapping is documented for instructors.
+
+## ADR-005 Money, shipping, and tax
+
+**Status:** Accepted
+
+**Context:** The spec requires INR display and safe money calculations. Tax and shipping amounts were not numerically specified.
+
+**Decision:**
+
+- Store money as integer paise
+- Display INR
+- Seed coupon `vwonctc` gives 10% off eligible merchandise after trim and case-insensitive comparison
+- Shipping is ₹99 (9900 paise) when discounted merchandise is below ₹2,000; otherwise shipping is ₹0
+- Tax is 18% GST on merchandise after discount, rounded half-up to the nearest paise
+- Shipping is untaxed in this training model
+- Never use binary floating-point for authoritative totals
+
+**Consequences:** Pricing unit tests must cover rounding, free-shipping threshold, coupon application, and rejection of client-supplied totals.
+
+## ADR-006 Simulated payment only
+
+**Status:** Accepted
+
+**Context:** Real payment processing is forbidden.
+
+**Decision:** Checkout shows `Demo payment — no real money will be charged`. Dummy card `4111111111111111` is accepted with any future expiry, any 3-digit CVV, and any cardholder name. Full PAN and CVV are never stored or logged. The order stores a simulated payment status and optional masked indicator only.
+
+**Consequences:** Payment tests use dummy values. Logs and API responses must not echo card secrets.
+
+## ADR-007 Server-authoritative cart and orders
+
+**Status:** Accepted
+
+**Context:** Students will test tampering, IDOR, and duplicate submits.
+
+**Decision:** Cart persistence is per signed-in customer in PostgreSQL. Checkout revalidates prices, stock, coupon, and totals on the server. Order creation is transactional and idempotent. Historical orders snapshot name, SKU, unit price, and address.
+
+**Consequences:** Client totals are display-only. Duplicate Place Order clicks must not create two orders.
+
+## ADR-008 Order cancellation and status model
+
+**Status:** Accepted
+
+**Decision:** Statuses are `Pending`, `Confirmed`, `Processing`, `Shipped`, `Delivered`, `Cancelled`, and `Failed`. Customers may cancel only `Pending` or `Processing`. Inventory restore happens once. Invalid transitions are rejected on the server.
+
+**Allowed admin transitions:**
+
+- `Pending` → `Confirmed` or `Cancelled` or `Failed`
+- `Confirmed` → `Processing` or `Cancelled`
+- `Processing` → `Shipped` or `Cancelled`
+- `Shipped` → `Delivered`
+- Terminal: `Delivered`, `Cancelled`, `Failed`
+
+## ADR-009 Footer contact placeholders
+
+**Status:** Accepted
+
+**Context:** Official phone, email, and website were not supplied. The spec forbids inventing them.
+
+**Decision:** Footer shows Vwon CTC name and location text `Panvel, Navi Mumbai, Maharashtra, India`, plus configurable placeholders for phone, email, and website until real values are provided.
+
+## ADR-010 Intentional defects stay off main
+
+**Status:** Accepted
+
+**Decision:** `main` remains defect-free. Three instructor-controlled branches hold one defect each and are never merged. Exact defect details live only in the instructor register, which is not published to the student site.
+
+## ADR-011 Default Git branch is main
+
+**Status:** Accepted
+
+**Decision:** The repository default branch is `main`. Story work happens on `feature/US-00N-short-name` branches. Direct pushes to `main` are not part of the delivery process.
+
+## ADR-012 Current Supabase API key names
+
+**Status:** Accepted
+
+**Context:** Phase 0 listed legacy `anon` and `service_role` environment names. Current Supabase projects issue publishable and secret keys, and the legacy keys are scheduled for deprecation.
+
+**Decision:** `.env.example` uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY`. Legacy names remain documented as optional fallbacks for older dashboards.
+
+**Consequences:** US-003 will read the current key names first. Secret keys stay server-only.

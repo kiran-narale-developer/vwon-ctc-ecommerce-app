@@ -1,0 +1,87 @@
+# Vwon CTC E-commerce App
+
+Practice website for Vwon CTC Students.
+
+This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
+
+**Current status: US-001 foundation.** The JavaScript Next.js App Router app, lint/build scripts, environment placeholders, and CI skeleton are in place. Login and shopping stories come next.
+
+## What this project includes
+
+- Next.js App Router application in JavaScript
+- Supabase PostgreSQL, Auth, and Row Level Security (from US-003)
+- Student login with 30 deterministic training accounts (from US-003)
+- Nine computer-hardware products and a full shopping-to-order journey (later stories)
+- Simulated payment only; no real card processing
+- Admin/instructor console, QA reset, Playwright automation, and CI
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [docs/discovery.md](docs/discovery.md) | Phase 0 discovery report |
+| [docs/architecture.md](docs/architecture.md) | System context, routes, trust boundaries |
+| [docs/database-schema.md](docs/database-schema.md) | Schema, constraints, RLS, ER diagram |
+| [docs/api/openapi.yaml](docs/api/openapi.yaml) | Draft OpenAPI 3.x contract |
+| [docs/user-stories.md](docs/user-stories.md) | US-001 to US-022 backlog |
+| [docs/pr-plan.md](docs/pr-plan.md) | Branch and PR sequence |
+| [docs/decisions/architecture-decision-records.md](docs/decisions/architecture-decision-records.md) | Locked architecture decisions |
+| [docs/runbooks/account-setup.md](docs/runbooks/account-setup.md) | Git, GitHub, Supabase, and Vercel setup |
+| [AGENTS.md](AGENTS.md) | Instructions for Cursor agents |
+
+## Prerequisites
+
+- Node.js 20.9 or later
+- npm 11 or later
+- Git available on `PATH`
+
+Cloud accounts are not required to run the US-001 foundation locally. Follow [docs/runbooks/account-setup.md](docs/runbooks/account-setup.md) before US-003 and US-019.
+
+## Setup
+
+From a clean checkout:
+
+```bash
+npm install
+copy .env.example .env.local
+```
+
+On macOS or Linux use `cp .env.example .env.local` instead of `copy`.
+
+Replace the placeholders in `.env.local` only when a later story needs Supabase. Never commit `.env.local`.
+
+## Local run
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Checks
+
+```bash
+npm run lint
+npm run build
+```
+
+GitHub Actions runs the same install, lint, and build steps on pull requests.
+
+## Environment variables
+
+`.env.example` lists names and safe placeholders only:
+
+- `APP_ENV`
+- `QA_RESET_ENABLED`
+- `ADMIN_SETUP_SECRET`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SECRET_KEY`
+
+## Tests
+
+Playwright and unit/API tests arrive in later stories. US-001 evidence is lint and production build.
+
+## Next step
+
+US-002: responsive shared layout, header, footer, design tokens, and accessibility baseline.
