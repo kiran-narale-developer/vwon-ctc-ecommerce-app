@@ -94,13 +94,16 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 - `Shipped` → `Delivered`
 - Terminal: `Delivered`, `Cancelled`, `Failed`
 
-## ADR-009 Footer contact placeholders
+## ADR-009 Footer contact details
 
 **Status:** Accepted
 
-**Context:** Official phone, email, and website were not supplied. The spec forbids inventing them.
+**Context:** Official phone, email, and website were not supplied during Phase 0. The spec forbids inventing them. On 30 December 2026 the instructor supplied the real values.
 
-**Decision:** Footer shows Vwon CTC name and location text `Panvel, Navi Mumbai, Maharashtra, India`, plus configurable placeholders for phone, email, and website until real values are provided.
+**Decision:** Footer shows Vwon CTC name and location text `Panvel, Navi Mumbai, Maharashtra, India`, plus:
+- Phone: `+91 9653301129`
+- Email: `vwonctc@gmail.com`
+- Website: `https://vwonctc.vercel.app/`
 
 ## ADR-010 Intentional defects stay off main
 
@@ -113,6 +116,26 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Status:** Accepted
 
 **Decision:** The repository default branch is `main`. Story work happens on `feature/US-00N-short-name` branches. Direct pushes to `main` are not part of the delivery process.
+
+## ADR-013 Downloads branding files were not used as logos
+
+**Status:** Accepted
+
+**Context:** US-002 required visual review of `Vwon CTC Logo.jpeg` and `Vwon Logo.jpeg` before copying them into `public/`.
+
+**Decision:** Those files are generic computer/QA illustrations, not Vwon CTC wordmarks. The app uses an original local SVG mark at `public/images/vwon-ctc-mark.svg` and an original login background at `public/images/login-tech-bg.svg`.
+
+**Consequences:** If official Vwon CTC logo files are supplied later, they can replace the temporary mark.
+
+## ADR-014 CI uses a self-hosted Windows runner
+
+**Status:** Superseded
+
+**Context:** GitHub-hosted Actions jobs stayed queued because the account has a `$0` Actions budget marked usage blocked, and changing that budget asks for a payment method. The repository was made public so standard hosted runners could run for free, but jobs still did not start.
+
+**Decision:** Pull request and `main` CI temporarily ran on a repository self-hosted Windows runner labelled `vwon-ctc`. Fork pull request workflows required maintainer approval for all external contributors.
+
+**Consequences:** GitHub-hosted runners later started and passed lint and build. CI returned to `ubuntu-latest`. The unused self-hosted runner can stay registered but is no longer required for pull requests.
 
 ## ADR-012 Current Supabase API key names
 
