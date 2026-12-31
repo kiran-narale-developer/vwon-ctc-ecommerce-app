@@ -28,6 +28,7 @@ export default function AddToCartButton({
         return;
       }
 
+      window.dispatchEvent(new Event("cart-updated"));
       setMessage(`Added ${payload.data.productName} to the cart.`);
     } catch {
       setMessage("This product cannot be added.");
