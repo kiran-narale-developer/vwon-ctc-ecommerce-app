@@ -33,3 +33,12 @@ The script upserts the nine training products by SKU. Each product uses a local 
 4. Confirm each card shows image, name, short description, INR price, stock status, and Add to Cart.
 5. Confirm the SSD Add to Cart control is blocked with out-of-stock feedback.
 6. Run `npm run test:products`.
+
+## Discovery checks
+
+1. Search for `wireless mouse` and confirm only the mouse remains.
+2. Filter by `Peripherals`, sort by price low to high, then use Clear filters.
+3. Search for `no-such-hardware` and confirm the no-results message.
+4. Open a product card and confirm SKU, full description, price, stock, image, and quantity.
+5. Confirm an unknown slug shows the not-found page.
+6. Run `npm run test:discovery`.

@@ -4,7 +4,7 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-004 product catalogue.** Signed-in students see nine seeded hardware products on `/products`. Instructors seed the catalogue with `npm run seed:products`.
+**Current status: US-005 product discovery.** Signed-in students can search, filter, and sort the catalogue and open a product detail page.
 
 ## What this project includes
 
@@ -12,6 +12,7 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 - Supabase PostgreSQL, Auth, and Row Level Security (from US-003)
 - Student login with 30 deterministic training accounts (from US-003)
 - Nine computer-hardware products on the signed-in catalogue page (from US-004)
+- Product details, search, category filter, and sort (from US-005)
 - Cart, checkout, and orders (later stories)
 - Simulated payment only; no real card processing
 - Admin/instructor console, QA reset, Playwright automation, and CI
@@ -79,6 +80,7 @@ Catalogue checks, after `npm run seed:products` and `npm run dev`:
 
 ```bash
 npm run test:products
+npm run test:discovery
 ```
 
 GitHub Actions runs the same install, lint, and build steps on pull requests.

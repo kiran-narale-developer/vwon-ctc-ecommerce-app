@@ -46,6 +46,8 @@ export async function POST(request) {
     );
   }
 
+  const quantity = body?.quantity === undefined ? 1 : Number(body.quantity);
+
   const supabase = await createClient();
   const { data: claimsData } = await supabase.auth.getClaims();
   const customerId = claimsData?.claims?.sub;
@@ -63,7 +65,7 @@ export async function POST(request) {
   }
 
   try {
-    const result = await addProductToCart({ customerId, productId });
+    const result = await addProductToCart({ customerId, productId, quantity });
 
     if (!result.ok) {
       return NextResponse.json(

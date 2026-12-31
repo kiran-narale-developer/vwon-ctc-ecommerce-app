@@ -5,7 +5,28 @@ import {
   availabilityLabel,
   catalogueSeed,
   formatInr,
+  toPublicProduct,
 } from "../lib/products/catalogue.js";
+import {
+  applyCatalogueQuery,
+  catalogueCategories,
+  parseCatalogueQuery,
+} from "../lib/products/discovery.js";
+
+const publicProducts = catalogueSeed.map((product) =>
+  toPublicProduct({
+    id: product.sku,
+    sku: product.sku,
+    slug: product.slug,
+    name: product.name,
+    description: product.description,
+    full_description: product.fullDescription,
+    image_url: product.imageUrl,
+    category: product.category,
+    price_paise: product.pricePaise,
+    stock_quantity: product.stockQuantity,
+  }),
+);
 
 test("seeds exactly nine catalogue products", () => {
   assert.equal(catalogueSeed.length, 9);
@@ -35,4 +56,34 @@ test("maps stock quantities to availability labels", () => {
 
 test("formats paise as Indian rupees", () => {
   assert.match(formatInr(4599900), /45,999/);
+});
+
+test("searches catalogue products by name or description", () => {
+  const matches = applyCatalogueQuery(publicProducts, { q: "wireless mouse" });
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].sku, "VW-MOU-001");
+});
+
+test("filters catalogue products by category", () => {
+  const matches = applyCatalogueQuery(publicProducts, { category: "Peripherals" });
+  assert.deepEqual(
+    matches.map((product) => product.sku).sort(),
+    ["VW-KEY-001", "VW-MOU-001"],
+  );
+  assert.ok(catalogueCategories().includes("Peripherals"));
+});
+
+test("sorts catalogue products by price", () => {
+  const matches = applyCatalogueQuery(publicProducts, { sort: "price_asc" });
+  assert.equal(matches[0].sku, "VW-MOU-001");
+  assert.equal(matches.at(-1).sku, "VW-LAP-001");
+});
+
+test("returns no products for an unmatched search", () => {
+  const matches = applyCatalogueQuery(publicProducts, { q: "no-such-hardware" });
+  assert.equal(matches.length, 0);
+});
+
+test("rejects unknown sort values", () => {
+  assert.equal(parseCatalogueQuery({ sort: "price_sideways" }).invalidSort, true);
 });
