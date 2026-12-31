@@ -11,13 +11,9 @@ import {
 } from "@/lib/products/catalogue";
 import { getActiveProductBySlug } from "@/lib/products/queries";
 
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
-  const product = await getActiveProductBySlug(slug);
-  return {
-    title: `${product?.name || "Product"} | Vwon CTC E-commerce App`,
-  };
-}
+export const metadata = {
+  title: "Product | Vwon CTC E-commerce App",
+};
 
 async function ProductDetailContent({ params }) {
   const profile = await getSessionProfile();
