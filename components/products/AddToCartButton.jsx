@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 
-export default function AddToCartButton({ productId, sku, disabled }) {
+export default function AddToCartButton({
+  productId,
+  sku,
+  disabled,
+  quantity = 1,
+}) {
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -14,7 +19,7 @@ export default function AddToCartButton({ productId, sku, disabled }) {
       const response = await fetch("/api/v1/cart/items", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ productId }),
+        body: JSON.stringify({ productId, quantity }),
       });
       const payload = await response.json().catch(() => null);
 
@@ -44,7 +49,11 @@ export default function AddToCartButton({ productId, sku, disabled }) {
       </button>
       {message ? (
         <p
-          className={disabled ? "product-feedback is-error" : "product-feedback"}
+          className={
+            message.startsWith("Added ")
+              ? "product-feedback"
+              : "product-feedback is-error"
+          }
           data-testid={`cart-feedback-${sku}`}
           role="status"
         >
