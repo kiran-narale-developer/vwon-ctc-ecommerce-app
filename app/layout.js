@@ -19,8 +19,12 @@ async function AuthenticatedHeader() {
   if (session) {
     const customerId = await getAuthenticatedCustomerId();
     if (customerId) {
-      const cart = await getCustomerCart(customerId);
-      cartItemCount = cart.itemCount;
+      try {
+        const cart = await getCustomerCart(customerId);
+        cartItemCount = cart.itemCount;
+      } catch {
+        cartItemCount = 0;
+      }
     }
   }
 

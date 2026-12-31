@@ -186,3 +186,13 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Decision:** Keep saved addresses in `addresses`. Store the current checkout shipping choice in `checkout_shipping`, including an optional owned `address_id` and a field snapshot. Coupon, payment, and Place Order stay in later stories.
 
 **Consequences:** Selecting a saved address copies that student's address onto checkout. Another student's address ID is rejected. `/checkout` does not create an order in this story.
+
+## ADR-019 US-008 validates coupons on the server
+
+**Status:** Accepted
+
+**Context:** US-008 needs a checkout coupon field. Students must not list coupon codes, and the browser must not supply the discount amount.
+
+**Decision:** Store uppercase coupon codes in `coupons`. Look up codes with the server secret key after trim and case-insensitive compare. Save the applied coupon on `carts.coupon_id`. Recalculate discount, shipping, and tax from current cart lines. Reject a second apply while a coupon is already on the cart. `coupon_redemptions` stays in US-010 with order creation.
+
+**Consequences:** `vwonctc`, `VWONCTC`, and padded codes apply the same 10% training discount. Invalid codes show the training error. Cart changes refresh totals from the server.

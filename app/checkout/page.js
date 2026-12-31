@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import BackNavigationGuard from "@/components/auth/BackNavigationGuard";
+import CheckoutCouponForm from "@/components/checkout/CheckoutCouponForm";
 import CheckoutShippingForm from "@/components/checkout/CheckoutShippingForm";
 import { getAuthenticatedCustomerId } from "@/lib/auth/customer";
 import { listCustomerAddresses } from "@/lib/addresses/queries";
@@ -49,20 +50,21 @@ async function CheckoutContent() {
       <div className="checkout-layout">
         <CheckoutShippingForm addresses={addresses} initialShipping={shipping} />
         <aside className="cart-totals" data-testid="checkout-totals">
+          <CheckoutCouponForm appliedCode={cart.couponCode} />
           <p>
-            Subtotal <span>{formatInr(cart.subtotalPaise)}</span>
+            Subtotal <span data-testid="checkout-subtotal">{formatInr(cart.subtotalPaise)}</span>
           </p>
           <p>
-            Discount <span>{formatInr(cart.discountPaise)}</span>
+            Discount <span data-testid="checkout-discount">{formatInr(cart.discountPaise)}</span>
           </p>
           <p>
-            Shipping <span>{formatInr(cart.shippingPaise)}</span>
+            Shipping <span data-testid="checkout-shipping">{formatInr(cart.shippingPaise)}</span>
           </p>
           <p>
-            Tax <span>{formatInr(cart.taxPaise)}</span>
+            Tax <span data-testid="checkout-tax">{formatInr(cart.taxPaise)}</span>
           </p>
           <p className="cart-grand-total">
-            Grand total <span>{formatInr(cart.totalPaise)}</span>
+            Grand total <span data-testid="checkout-grand-total">{formatInr(cart.totalPaise)}</span>
           </p>
           <Link href="/cart" className="continue-shopping" data-testid="back-to-cart">
             Back to cart
