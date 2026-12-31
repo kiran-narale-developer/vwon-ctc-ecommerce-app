@@ -27,6 +27,7 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 - Given environment setup, when `.env.example` is opened, then it lists variable names and safe placeholders only.
 - Given a pull request, when the CI skeleton runs, then install, lint, and build jobs are defined.
 - Given Git, when the default branch is inspected, then it is `main`.
+- Given the public training repository, when pull-request CI runs, then it uses free GitHub-hosted runners and does not require a payment method.
 
 **Negative cases:** TypeScript application files are not introduced. Secrets are not committed.
 
@@ -47,16 +48,20 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 **Acceptance criteria:**
 
 - Given any page shell, when it renders, then header, main content, and footer are present with Vwon CTC branding.
-- Given the footer, when contact details have not been supplied, then phone, email, and website use configurable placeholders.
+- Given the footer, when it renders, then it shows phone `+91 9653301129`, email `vwonctc@gmail.com`, and website `https://vwonctc.vercel.app/`.
+- Given the footer, when it renders, then it does not show `Practice website for Vwon CTC Students`.
+- Given the header, when it renders, then it does not show a standalone `Vwon CTC` label beside the brand mark.
+- Given catalogue and public error pages, when they render, then the page background is `#83C8E4` and header and footer stay dark navy.
 - Given desktop, tablet, and mobile widths, when the layout is viewed, then navigation remains usable.
 - Given keyboard use, when the user tabs through the shell, then focus is visible and controls have accessible names.
-- Given the login visual shell, when `/login` is opened, then the page shows `Practice website for Vwon CTC Students` and a technology-themed background with sufficient contrast.
+- Given the login visual shell, when `/login` is opened, then the page shows `Practice website for Vwon CTC Students`, a dark technology background, and a computer-parts illustration rather than a globe.
+- Given the login window, when it renders, then the top of the form does not show a standalone `Vwon CTC` heading.
 
-**Negative cases:** No dead header links. No invented phone number, email, or website.
+**Negative cases:** No dead header links. Contact details match the supplied institute values.
 
 **Security notes:** Branding images are local or clearly licensed.
 
-**Test notes:** Keyboard and viewport checks. Confirm logos only after visual review of the Downloads branding files.
+**Test notes:** Keyboard and viewport checks. Confirm footer contacts, light-blue page background, and login computer-parts illustration. Confirm logos only after visual review of the Downloads branding files.
 
 **Completion evidence:** Screenshots of desktop and mobile shells.
 
@@ -71,6 +76,7 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 **Acceptance criteria:**
 
 - Given the login page, when it loads, then username placeholder is `Enter Username`, password placeholder is `Enter Password`, and the Login button is blue with white text.
+- Given the login page, when it loads, then the form sits on a dark technology layout with a computer-parts illustration and sufficient contrast.
 - Given valid `Username1` / `password1` through `Username30` / `password30`, when Login is submitted, then the student reaches `/products`.
 - Given invalid credentials, when Login is submitted, then `Either username or password is incorrect` appears in red below the password field.
 - Given a guest, when a shop URL is opened, then the user is sent to `/login`.
@@ -97,15 +103,18 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 
 - Given a signed-in student, when `/products` loads, then exactly nine seeded products appear.
 - Given desktop width, when the grid renders, then products appear as three columns by three rows.
-- Given a product card, when it renders, then it shows image, name, short description, INR price, stock status, and Add to Cart.
+- Given a product card, when it renders, then it shows a real product photo, name, short description, INR price, stock status, and Add to Cart.
+- Given Vwon Training Graphics Card, when its photo is shown, then the image is a graphics card and not a fan.
 - Given an out-of-stock product, when Add to Cart is attempted, then the action is blocked with clear feedback.
 - Given catalogue data, when prices and stock are shown, then they come from the backend.
+- Given the signed-in header, when it renders, then Products is aligned with Logout.
+- Given a signed-in student, when the header renders, then the username is not shown beside Logout. An avatar is shown instead, and hovering or focusing the avatar shows that student's username.
 
 **Negative cases:** Guests cannot view the listing. Inactive products are hidden.
 
 **Security notes:** Client cannot override price or stock.
 
-**Test notes:** Count of nine products, responsive grid, stock states.
+**Test notes:** Count of nine products, real product photos, graphics-card image, header alignment, avatar hover username, responsive grid, stock states.
 
 **Completion evidence:** Seed script, listing screenshot, product API response.
 
@@ -142,9 +151,11 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 
 **Acceptance criteria:**
 
-- Given an empty cart, when `/cart` opens, then it shows `There is nothing to checkout. Add a product` and Continue Shopping returns to `/products`.
+- Given an empty cart, when `/cart` opens, then it shows a cart icon followed by `There is nothing to checkout. Add a product`, and Continue Shopping returns to `/products`.
+- Given Continue Shopping, when it renders, then the label is white.
 - Given Add to Cart, when the same product is added again, then quantity increases on one line.
 - Given a populated cart, when it renders, then image, name, unit price, quantity controls, line total, remove action, subtotal, discount, shipping, tax, and grand total are shown.
+- Given quantity controls, when they render, then they use `+` and `-` instead of Increase and Decrease.
 - Given quantity controls, when quantity is changed, then the minimum is one and the maximum is available stock.
 - Given refresh or re-login, when the same student returns, then the cart is still present.
 - Given the header, when items are in the cart, then the cart icon shows a live item count and opens `/cart`.
@@ -153,7 +164,7 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 
 **Security notes:** Totals are calculated on the server in paise.
 
-**Test notes:** Empty cart, add, duplicate add, update, remove, persistence, ownership.
+**Test notes:** Empty cart with cart icon, `+` and `-` quantity controls, white Continue Shopping label, add, duplicate add, update, remove, persistence, ownership.
 
 **Completion evidence:** Cart screenshots, API ownership tests.
 
@@ -168,8 +179,8 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 **Acceptance criteria:**
 
 - Given the address book, when a student adds, edits, chooses, or deletes an address, then only that student's addresses change.
-- Given checkout, when shipping is entered, then recipient name, address line 1, optional line 2, city, state/region, postal code, and country are collected.
-- Given the country field, when the student types, then autosuggest and keyboard selection work, with an accessible fallback.
+- Given checkout, when shipping is entered, then the heading `Shipping details` is bold and recipient name, address line 1, optional line 2, city, state/region, postal code, and country are collected.
+- Given the country field, when the student types, then the typed characters stay in the textbox, autosuggest shows matching countries, and keyboard selection works. There is no separate country dropdown.
 - Given a saved address, when it is selected, then checkout uses that address.
 - Given validation errors, when submit fails, then non-sensitive values are preserved and inline messages are accessible.
 
@@ -189,19 +200,42 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 
 **Dependencies:** US-006
 
+**Pricing business rules:**
+
+Money is stored and calculated as integer paise on the server. The browser never supplies the discount, tax, shipping, or grand total.
+
+1. Subtotal is the sum of server prices times quantities for available cart lines.
+2. Seed coupon `VWONCTC` gives 10% off eligible merchandise. The discount is rounded half-up to the nearest paise and cannot exceed the subtotal.
+3. Discounted merchandise = subtotal − discount.
+4. Shipping is ₹99 when discounted merchandise is below ₹2,000. Shipping is ₹0 when discounted merchandise is ₹2,000 or more, or when the cart is empty.
+5. Tax is 18% GST on discounted merchandise only, rounded half-up to the nearest paise. Shipping is not taxed.
+6. Grand total = discounted merchandise + tax + shipping. The total cannot be negative.
+
+Worked example for one Vwon Wireless Mouse at ₹799.00:
+
+- Subtotal ₹799.00
+- 10% discount ₹79.90
+- Discounted merchandise ₹719.10
+- Tax 18% of ₹719.10 = ₹129.44
+- Shipping ₹99.00 because ₹719.10 is below ₹2,000
+- Grand total ₹947.54
+
 **Acceptance criteria:**
 
 - Given checkout, when the coupon controls render, then the textbox and Apply Coupon button sit beside each other.
 - Given `vwonctc`, `VWONCTC`, or the code with surrounding spaces, when Apply Coupon is used, then `Coupon code applied successfully` appears in green and the server discount is shown.
+- Given a valid coupon, when totals refresh, then tax is 18% of merchandise after the discount, shipping uses the discounted merchandise threshold, and the grand total matches the server.
 - Given an invalid, expired, or ineligible code, when Apply Coupon is used, then `OOPS that is not the correct coupon code….` appears in red.
-- Given an applied coupon, when the cart changes, then totals are recalculated on the server.
+- Given an applied coupon, when the cart changes, then discount, shipping, tax, and grand total are recalculated on the server.
 - Given a second apply or a stacking attempt, when it is submitted, then the server rejects it.
+- Given an applied coupon, when Remove coupon is used, then the discount returns to zero and tax and shipping are recalculated without the coupon.
+- Given an empty cart, when a coupon is submitted, then the response asks the student to add a product and does not treat the code as invalid.
 
-**Negative cases:** Client-supplied discount amounts are ignored. Negative totals cannot occur.
+**Negative cases:** Client-supplied discount amounts are ignored. Negative totals cannot occur. Another student's cart cannot receive or keep this student's coupon.
 
-**Security notes:** Coupon lookup trims whitespace and compares case-insensitively. Calculation is server-side.
+**Security notes:** Coupon lookup trims whitespace and compares case-insensitively. Students cannot read the coupon table. Calculation is server-side. The applied coupon is stored on the cart.
 
-**Test notes:** Valid, invalid, case, whitespace, re-apply, remove.
+**Test notes:** Valid, invalid, case, whitespace, re-apply, remove, tax after discount, shipping threshold after discount.
 
 **Completion evidence:** Checkout coupon screenshots, pricing unit tests.
 
@@ -454,7 +488,7 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 
 **Acceptance criteria:**
 
-- Given a pull request, when GitHub Actions runs, then install, lint, unit tests, API tests, Playwright smoke tests, and production build execute.
+- Given a pull request, when GitHub Actions runs, then install, lint, unit tests, API tests, Playwright smoke tests, and production build execute on free GitHub-hosted runners without a payment method.
 - Given branch protection guidance, when it is documented, then PR required, status checks required, no direct pushes to `main`, and review approval are listed.
 - Given QA deployment, when Vercel is configured, then local and QA environment variables are separate.
 - Given preview deployments, when they run, then they use safe test data.

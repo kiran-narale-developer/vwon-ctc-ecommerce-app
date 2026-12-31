@@ -4,7 +4,7 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-007 address book and shipping.** Signed-in students can save addresses and enter checkout shipping details.
+**Current status: US-008 coupon validation.** Signed-in students can apply the training coupon on checkout and see a server-calculated discount.
 
 ## What this project includes
 
@@ -15,7 +15,8 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 - Product details, search, category filter, and sort (from US-005)
 - Persistent customer cart with server-calculated totals (from US-006)
 - Address book and checkout shipping details (from US-007)
-- Coupons, payment, and orders (later stories)
+- Coupon validation and server discount calculation (from US-008)
+- Payment and orders (later stories)
 - Simulated payment only; no real card processing
 - Admin/instructor console, QA reset, Playwright automation, and CI
 
@@ -35,6 +36,7 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 | [docs/runbooks/catalogue-setup.md](docs/runbooks/catalogue-setup.md) | Product tables and catalogue seed |
 | [docs/runbooks/cart-setup.md](docs/runbooks/cart-setup.md) | Cart checks and totals |
 | [docs/runbooks/address-setup.md](docs/runbooks/address-setup.md) | Address tables and checkout shipping |
+| [docs/runbooks/coupon-setup.md](docs/runbooks/coupon-setup.md) | Coupon tables and checkout discount |
 | [AGENTS.md](AGENTS.md) | Instructions for Cursor agents |
 
 ## Prerequisites
@@ -87,6 +89,7 @@ npm run test:products
 npm run test:discovery
 npm run test:cart
 npm run test:addresses
+npm run test:coupons
 ```
 
 GitHub Actions runs the same install, lint, and build steps on pull requests.

@@ -296,6 +296,63 @@ button:focus-visible,
   font-weight: 700;
 }
 
+.checkout-coupon {
+  margin-bottom: var(--space-3);
+}
+
+.checkout-coupon label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+}
+
+.coupon-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.coupon-controls input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.coupon-controls button,
+.remove-coupon {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #1d4ed8;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.coupon-controls button:disabled,
+.remove-coupon:disabled {
+  background: #64748b;
+  cursor: not-allowed;
+}
+
+.remove-coupon {
+  margin-top: var(--space-2);
+  background: #ffffff;
+  color: #b91c1c;
+  border: 1px solid #b91c1c;
+}
+
+.checkout-coupon .product-feedback {
+  margin: var(--space-2) 0 0;
+}
+
 .address-book,
 .checkout-layout {
   display: grid;

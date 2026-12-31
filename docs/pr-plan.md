@@ -54,7 +54,6 @@ At the end of each phase, report changed files, commands run, real test results,
 
 ## Current blockers
 
-- US-007 needs the addresses migration applied in Supabase.
 - US-019 needs GitHub, Vercel, and a QA Supabase environment.
 - Git must be available on `PATH` or invoked from `C:\Program Files\Git\cmd\git.exe`.
 
