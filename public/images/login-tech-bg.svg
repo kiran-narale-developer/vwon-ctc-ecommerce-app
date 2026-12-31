@@ -1,25 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-  <rect width="1440" height="900" fill="#0b1f33"/>
-  <g fill="none" stroke="#1d4e73" stroke-width="2" opacity="0.7">
-    <path d="M0 120h1440M0 240h1440M0 360h1440M0 480h1440M0 600h1440M0 720h1440"/>
-    <path d="M160 0v900M320 0v900M480 0v900M640 0v900M800 0v900M960 0v900M1120 0v900M1280 0v900"/>
+  <defs>
+    <radialGradient id="glow" cx="38%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#123a66"/>
+      <stop offset="55%" stop-color="#071428"/>
+      <stop offset="100%" stop-color="#040b16"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#glow)"/>
+  <g fill="none" stroke="#123154" stroke-width="1" opacity="0.55">
+    <path d="M0 80h1440M0 160h1440M0 240h1440M0 320h1440M0 400h1440M0 480h1440M0 560h1440M0 640h1440M0 720h1440M0 800h1440"/>
+    <path d="M80 0v900M160 0v900M240 0v900M320 0v900M400 0v900M480 0v900M560 0v900M640 0v900M720 0v900M800 0v900M880 0v900M960 0v900M1040 0v900M1120 0v900M1200 0v900M1280 0v900M1360 0v900"/>
   </g>
-  <g fill="#123552" opacity="0.9">
-    <rect x="80" y="90" width="220" height="140" rx="12"/>
-    <rect x="1080" y="140" width="260" height="160" rx="12"/>
-    <rect x="180" y="620" width="280" height="170" rx="12"/>
-    <rect x="980" y="600" width="300" height="180" rx="12"/>
+  <g fill="none" stroke="#1d4e89" stroke-width="1.4" opacity="0.28">
+    <rect x="90" y="120" width="150" height="90" rx="8"/>
+    <rect x="1180" y="160" width="170" height="100" rx="8"/>
+    <rect x="140" y="640" width="190" height="80" rx="8"/>
+    <rect x="1040" y="620" width="210" height="96" rx="8"/>
+    <path d="M120 150h90M120 168h70M1210 190h110M1210 210h80M170 670h130M1070 650h140"/>
   </g>
-  <g fill="#9ec5de" opacity="0.35">
-    <rect x="104" y="118" width="90" height="10" rx="2"/>
-    <rect x="104" y="140" width="150" height="8" rx="2"/>
-    <rect x="104" y="160" width="130" height="8" rx="2"/>
-    <rect x="1110" y="172" width="120" height="10" rx="2"/>
-    <rect x="1110" y="196" width="180" height="8" rx="2"/>
-    <rect x="210" y="656" width="140" height="10" rx="2"/>
-    <rect x="210" y="680" width="190" height="8" rx="2"/>
-    <rect x="1010" y="636" width="160" height="10" rx="2"/>
-    <rect x="1010" y="660" width="210" height="8" rx="2"/>
+  <g fill="#7dd3fc">
+    <circle cx="90" cy="70" r="2.2" opacity="0.7"/>
+    <circle cx="180" cy="140" r="1.6" opacity="0.5"/>
+    <circle cx="260" cy="90" r="2.4" opacity="0.8"/>
+    <circle cx="340" cy="210" r="1.8" opacity="0.55"/>
+    <circle cx="120" cy="300" r="2" opacity="0.65"/>
+    <circle cx="70" cy="430" r="1.5" opacity="0.45"/>
+    <circle cx="210" cy="510" r="2.3" opacity="0.7"/>
+    <circle cx="150" cy="640" r="1.7" opacity="0.5"/>
+    <circle cx="980" cy="80" r="2" opacity="0.6"/>
+    <circle cx="1120" cy="150" r="1.6" opacity="0.45"/>
+    <circle cx="1280" cy="110" r="2.2" opacity="0.7"/>
+    <circle cx="1340" cy="260" r="1.8" opacity="0.5"/>
+    <circle cx="1210" cy="420" r="2.1" opacity="0.65"/>
+    <circle cx="1310" cy="560" r="1.5" opacity="0.4"/>
+    <circle cx="1080" cy="700" r="2.4" opacity="0.7"/>
+    <circle cx="860" cy="760" r="1.7" opacity="0.5"/>
+    <circle cx="540" cy="80" r="1.9" opacity="0.55"/>
+    <circle cx="700" cy="160" r="1.4" opacity="0.4"/>
   </g>
-  <circle cx="720" cy="450" r="180" fill="#0f3d5e" opacity="0.35"/>
+  <path d="M0 820c180-40 280 30 460 10 190-22 280-70 470-40 170 26 280 50 510 8" fill="none" stroke="url(#wave)" stroke-width="3"/>
+  <path d="M0 848c200-28 310 24 500 8 180-16 300-58 490-28 160 26 270 42 450 10" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.45"/>
 </svg>

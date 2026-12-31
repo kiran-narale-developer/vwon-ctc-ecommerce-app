@@ -31,7 +31,6 @@ export default function SiteFooter() {
             </a>
           </li>
         </ul>
-        <p className="footer-note">{institute.practiceLabel}</p>
       </div>
     </footer>
   );
