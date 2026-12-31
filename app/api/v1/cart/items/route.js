@@ -1,23 +1,9 @@
 import { NextResponse } from "next/server";
-import { getSessionProfile } from "@/lib/auth/session";
+import { getAuthenticatedCustomerId } from "@/lib/auth/customer";
 import { addProductToCart } from "@/lib/cart/add-item";
-import { createClient } from "@/lib/supabase/server";
+import { getCustomerCart } from "@/lib/cart/get-cart";
 
 export async function POST(request) {
-  const profile = await getSessionProfile();
-
-  if (!profile) {
-    return NextResponse.json(
-      {
-        error: {
-          code: "AUTH_REQUIRED",
-          message: "Authentication is required.",
-        },
-      },
-      { status: 401 },
-    );
-  }
-
   let body;
   try {
     body = await request.json();
@@ -47,10 +33,7 @@ export async function POST(request) {
   }
 
   const quantity = body?.quantity === undefined ? 1 : Number(body.quantity);
-
-  const supabase = await createClient();
-  const { data: claimsData } = await supabase.auth.getClaims();
-  const customerId = claimsData?.claims?.sub;
+  const customerId = await getAuthenticatedCustomerId();
 
   if (!customerId) {
     return NextResponse.json(
@@ -79,10 +62,12 @@ export async function POST(request) {
       );
     }
 
+    const cart = await getCustomerCart(customerId);
     return NextResponse.json({
       data: {
         productName: result.productName,
         quantity: result.quantity,
+        cart,
       },
     });
   } catch {

@@ -54,7 +54,7 @@ At the end of each phase, report changed files, commands run, real test results,
 
 ## Current blockers
 
-- US-005 needs the US-004 products migration and seed data.
+- US-006 needs the US-004 products and carts tables plus seeded products.
 - US-019 needs GitHub, Vercel, and a QA Supabase environment.
 - Git must be available on `PATH` or invoked from `C:\Program Files\Git\cmd\git.exe`.
 

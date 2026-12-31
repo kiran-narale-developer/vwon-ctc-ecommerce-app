@@ -3,7 +3,9 @@ import "./globals.css";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SkipLink from "@/components/layout/SkipLink";
+import { getAuthenticatedCustomerId } from "@/lib/auth/customer";
 import { getSessionProfile } from "@/lib/auth/session";
+import { getCustomerCart } from "@/lib/cart/get-cart";
 
 export const metadata = {
   title: "Vwon CTC E-commerce App",
@@ -12,7 +14,17 @@ export const metadata = {
 
 async function AuthenticatedHeader() {
   const session = await getSessionProfile();
-  return <SiteHeader session={session} />;
+  let cartItemCount = 0;
+
+  if (session) {
+    const customerId = await getAuthenticatedCustomerId();
+    if (customerId) {
+      const cart = await getCustomerCart(customerId);
+      cartItemCount = cart.itemCount;
+    }
+  }
+
+  return <SiteHeader session={session} cartItemCount={cartItemCount} />;
 }
 
 export default function RootLayout({ children }) {

@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import LogoutButton from "@/components/auth/LogoutButton";
+import CartLink from "@/components/layout/CartLink";
 import { institute } from "@/lib/config/institute";
 
-export default function SiteHeader({ session }) {
+export default function SiteHeader({ session, cartItemCount = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const navItems = session
     ? [{ href: "/products", label: "Products" }]
@@ -59,6 +60,14 @@ export default function SiteHeader({ session }) {
                 </Link>
               </li>
             ))}
+            {session ? (
+              <li>
+                <CartLink
+                  initialItemCount={cartItemCount}
+                  onNavigate={() => setMenuOpen(false)}
+                />
+              </li>
+            ) : null}
             {session ? (
               <li className="session-item">
                 <span className="user-avatar-wrap">

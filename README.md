@@ -4,7 +4,7 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-005 product discovery.** Signed-in students can search, filter, and sort the catalogue and open a product detail page.
+**Current status: US-006 customer cart.** Signed-in students can add products to a persistent cart with server-calculated totals.
 
 ## What this project includes
 
@@ -13,7 +13,8 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 - Student login with 30 deterministic training accounts (from US-003)
 - Nine computer-hardware products on the signed-in catalogue page (from US-004)
 - Product details, search, category filter, and sort (from US-005)
-- Cart, checkout, and orders (later stories)
+- Persistent customer cart with server-calculated totals (from US-006)
+- Checkout and orders (later stories)
 - Simulated payment only; no real card processing
 - Admin/instructor console, QA reset, Playwright automation, and CI
 
@@ -31,6 +32,7 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 | [docs/runbooks/account-setup.md](docs/runbooks/account-setup.md) | Git, GitHub, Supabase, and Vercel setup |
 | [docs/runbooks/account-provisioning.md](docs/runbooks/account-provisioning.md) | Student and admin account provisioning |
 | [docs/runbooks/catalogue-setup.md](docs/runbooks/catalogue-setup.md) | Product tables and catalogue seed |
+| [docs/runbooks/cart-setup.md](docs/runbooks/cart-setup.md) | Cart checks and totals |
 | [AGENTS.md](AGENTS.md) | Instructions for Cursor agents |
 
 ## Prerequisites
@@ -81,6 +83,7 @@ Catalogue checks, after `npm run seed:products` and `npm run dev`:
 ```bash
 npm run test:products
 npm run test:discovery
+npm run test:cart
 ```
 
 GitHub Actions runs the same install, lint, and build steps on pull requests.
