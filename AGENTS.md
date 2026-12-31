@@ -8,7 +8,7 @@ Build and maintain the Vwon CTC E-commerce App as a realistic, training-safe pra
 
 ## Current phase
 
-US-003 authentication is in progress. Implement one user story per branch and one pull request per story. Do not start US-004 until US-003 is approved.
+US-004 product catalogue listing is in progress. Implement one user story per branch and one pull request per story. Do not start US-005 until US-004 is approved.
 
 ## Language and stack
 

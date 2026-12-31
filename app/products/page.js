@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import BackNavigationGuard from "@/components/auth/BackNavigationGuard";
+import ProductCard from "@/components/products/ProductCard";
 import { getSessionProfile } from "@/lib/auth/session";
+import { listActiveProducts } from "@/lib/products/queries";
 
 export const metadata = {
   title: "Products | Vwon CTC E-commerce App",
@@ -13,12 +15,19 @@ async function ProductsContent() {
     redirect("/login");
   }
 
+  const products = await listActiveProducts();
+
   return (
     <>
       <BackNavigationGuard />
       <h1>Products</h1>
       <p data-testid="signed-in-username">Signed in as {profile.username}</p>
-      <p>You are signed in to the Vwon CTC practice shop.</p>
+      <p data-testid="product-count">{products.length} products</p>
+      <div className="product-grid" data-testid="product-grid">
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
     </>
   );
 }

@@ -166,3 +166,13 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Decision:** `/login` uses an original local background at `public/images/login-tech-bg.svg` and an original computer-parts illustration at `public/images/login-parts.svg`. The form keeps the required English labels, placeholders, practice label, and working Login control. Reference-only items such as remember-password and forgot-password are omitted because they are not part of the story.
 
 **Consequences:** Login contrast is light text on a dark panel. Other pages keep the light-blue background.
+
+## ADR-017 US-004 Add to Cart writes cart rows
+
+**Status:** Accepted
+
+**Context:** US-004 requires a working Add to Cart control and a blocked out-of-stock action. The cart page, totals, and header count belong to US-006.
+
+**Decision:** US-004 creates `carts` and `cart_items` so Add to Cart can persist a real server-checked quantity. `/cart`, cart totals, and the header cart count stay in US-006.
+
+**Consequences:** Students can add in-stock products from the listing. Out-of-stock adds are rejected by the server. The cart page is not part of this story.
