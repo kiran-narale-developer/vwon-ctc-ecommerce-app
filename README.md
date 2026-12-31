@@ -4,7 +4,7 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-002 shared layout.** Header, footer, design tokens, accessibility baseline, and the login visual shell are in place. Working authentication arrives in US-003.
+**Current status: US-003 authentication.** Students sign in with `Username1`–`Username30`, protected shop routes require a session, and instructors provision accounts with `npm run provision`.
 
 ## What this project includes
 
@@ -27,6 +27,7 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 | [docs/pr-plan.md](docs/pr-plan.md) | Branch and PR sequence |
 | [docs/decisions/architecture-decision-records.md](docs/decisions/architecture-decision-records.md) | Locked architecture decisions |
 | [docs/runbooks/account-setup.md](docs/runbooks/account-setup.md) | Git, GitHub, Supabase, and Vercel setup |
+| [docs/runbooks/account-provisioning.md](docs/runbooks/account-provisioning.md) | Student and admin account provisioning |
 | [AGENTS.md](AGENTS.md) | Instructions for Cursor agents |
 
 ## Prerequisites
@@ -62,7 +63,14 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run lint
+npm run test:unit
 npm run build
+```
+
+Auth integration checks, after `npm run provision` and `npm run dev`:
+
+```bash
+npm run test:auth
 ```
 
 GitHub Actions runs the same install, lint, and build steps on pull requests.

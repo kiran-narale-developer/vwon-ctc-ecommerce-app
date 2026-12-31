@@ -146,3 +146,23 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Decision:** `.env.example` uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SECRET_KEY`. Legacy names remain documented as optional fallbacks for older dashboards.
 
 **Consequences:** US-003 will read the current key names first. Secret keys stay server-only.
+
+## ADR-015 Page background is solid light blue
+
+**Status:** Accepted
+
+**Context:** US-002 used a dark technology-themed login background. On 31 December 2026 the instructor asked for the page background to match a supplied light-blue sample.
+
+**Decision:** Catalogue and public error pages use `#83C8E4`. Header and footer keep the dark brand colours. The login page uses a separate dark technology layout described in ADR-016.
+
+**Consequences:** Body text and in-page links on light-blue pages use dark colours so contrast stays readable.
+
+## ADR-016 Login screen uses a dark technology layout
+
+**Status:** Accepted
+
+**Context:** The instructor supplied a reference login screen with a dark background, a network globe, and a cyan-framed sign-in panel.
+
+**Decision:** `/login` uses an original local background at `public/images/login-tech-bg.svg` and an original computer-parts illustration at `public/images/login-parts.svg`. The form keeps the required English labels, placeholders, practice label, and working Login control. Reference-only items such as remember-password and forgot-password are omitted because they are not part of the story.
+
+**Consequences:** Login contrast is light text on a dark panel. Other pages keep the light-blue background.

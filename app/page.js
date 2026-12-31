@@ -1,12 +1,16 @@
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { getSessionProfile } from "@/lib/auth/session";
+
+async function HomeRedirect() {
+  const profile = await getSessionProfile();
+  redirect(profile ? "/products" : "/login");
+}
+
 export default function HomePage() {
   return (
-    <main id="main-content" className="page-main">
-      <h1>Vwon CTC E-commerce App</h1>
-      <p>Practice website for Vwon CTC Students</p>
-      <p>
-        Shared layout is in place. Student login, catalogue, cart, and checkout
-        arrive in later stories.
-      </p>
-    </main>
+    <Suspense fallback={<p>Loading...</p>}>
+      <HomeRedirect />
+    </Suspense>
   );
 }

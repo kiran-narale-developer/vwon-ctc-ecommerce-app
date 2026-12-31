@@ -3,20 +3,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import LogoutButton from "@/components/auth/LogoutButton";
 import { institute } from "@/lib/config/institute";
 
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/login", label: "Login" },
-];
-
-export default function SiteHeader() {
+export default function SiteHeader({ session }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navItems = session
+    ? [{ href: "/products", label: "Products" }]
+    : [{ href: "/login", label: "Login" }];
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link className="brand-link" href="/" data-testid="brand-home-link">
+        <Link
+          className="brand-link"
+          href={session ? "/products" : "/login"}
+          data-testid="brand-home-link"
+        >
           <Image
             src="/images/vwon-ctc-mark.svg"
             alt=""
@@ -25,10 +28,7 @@ export default function SiteHeader() {
             unoptimized
             className="brand-mark"
           />
-          <span className="brand-text">
-            <span className="brand-name">{institute.appName}</span>
-            <span className="brand-subtitle">{institute.shortName}</span>
-          </span>
+          <span className="brand-name">{institute.appName}</span>
         </Link>
 
         <button
@@ -59,6 +59,12 @@ export default function SiteHeader() {
                 </Link>
               </li>
             ))}
+            {session ? (
+              <li className="session-item">
+                <span data-testid="header-username">{session.username}</span>
+                <LogoutButton />
+              </li>
+            ) : null}
           </ul>
         </nav>
       </div>
