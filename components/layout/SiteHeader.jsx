@@ -10,7 +10,10 @@ import { institute } from "@/lib/config/institute";
 export default function SiteHeader({ session, cartItemCount = 0 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const navItems = session
-    ? [{ href: "/products", label: "Products" }]
+    ? [
+        { href: "/products", label: "Products" },
+        { href: "/account/addresses", label: "Addresses" },
+      ]
     : [{ href: "/login", label: "Login" }];
 
   return (

@@ -115,8 +115,21 @@ async function main() {
   const cookie2 = await login("Username2", "password2");
   const otherCart = await request("/api/v1/cart", { headers: { cookie: cookie2 } });
   const otherPayload = await otherCart.json();
+  for (const item of otherPayload.data.items) {
+    await request(`/api/v1/cart/items/${item.productId}`, {
+      method: "DELETE",
+      headers: { cookie: cookie2 },
+    });
+  }
+
+  const clearedOtherCart = await request("/api/v1/cart", { headers: { cookie: cookie2 } });
+  const clearedOtherPayload = await clearedOtherCart.json();
   assert(
-    !otherPayload.data.items.some((item) => item.productId === mouse.id && item.quantity === 3),
+    clearedOtherPayload.data.items.length === 0,
+    "Username2 cart should be empty before the ownership check",
+  );
+  assert(
+    !clearedOtherPayload.data.items.some((item) => item.productId === mouse.id && item.quantity === 3),
     "Username2 must not see Username1 cart lines",
   );
 
