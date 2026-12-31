@@ -176,3 +176,13 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Decision:** US-004 creates `carts` and `cart_items` so Add to Cart can persist a real server-checked quantity. `/cart`, cart totals, and the header cart count stay in US-006.
 
 **Consequences:** Students can add in-stock products from the listing. Out-of-stock adds are rejected by the server. The cart page is not part of this story.
+
+## ADR-018 US-007 stores the current checkout shipping selection
+
+**Status:** Accepted
+
+**Context:** US-007 needs checkout to remember the chosen shipping address after refresh. Order creation belongs to US-010.
+
+**Decision:** Keep saved addresses in `addresses`. Store the current checkout shipping choice in `checkout_shipping`, including an optional owned `address_id` and a field snapshot. Coupon, payment, and Place Order stay in later stories.
+
+**Consequences:** Selecting a saved address copies that student's address onto checkout. Another student's address ID is rejected. `/checkout` does not create an order in this story.

@@ -13,6 +13,7 @@ erDiagram
   carts ||--o{ cart_items : contains
   products ||--o{ cart_items : referenced_by
   profiles ||--o{ addresses : owns
+  profiles ||--o| checkout_shipping : selects
   profiles ||--o{ orders : places
   orders ||--o{ order_items : contains
   products ||--o{ order_items : snapshotted_from
@@ -30,6 +31,7 @@ erDiagram
 - `products` is the catalogue. Price and stock live here, not in the browser.
 - Each customer has one `carts` row and many `cart_items`.
 - `addresses` belong to one customer. Checkout copies the chosen address onto the order.
+- `checkout_shipping` keeps the current checkout shipping choice for each customer.
 - `orders` and `order_items` keep a historical snapshot so later catalogue edits do not rewrite past purchases.
 - `coupons` defines discount rules. `coupon_redemptions` records actual use.
 - `idempotency_keys` stops double-clicks from creating two orders.
@@ -112,6 +114,24 @@ Unique `(cart_id, product_id)` so the same product updates quantity instead of c
 | is_default | boolean not null | At most one default per customer |
 | created_at | timestamptz not null | |
 | updated_at | timestamptz not null | |
+
+### checkout_shipping
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| customer_id | uuid PK | FK `profiles.id`; one current shipping selection per customer |
+| address_id | uuid null | FK `addresses.id`; set when a saved address is chosen |
+| recipient_name | text not null | Snapshot of the chosen shipping fields |
+| line1 | text not null | |
+| line2 | text null | |
+| city | text not null | |
+| state_region | text not null | |
+| postal_code | text not null | |
+| country | text not null | |
+| created_at | timestamptz not null | |
+| updated_at | timestamptz not null | |
+
+US-007 stores the current checkout shipping choice here. Order creation later copies this snapshot onto the order.
 
 ### coupons
 
@@ -224,6 +244,7 @@ Never write passwords, tokens, PAN, CVV, or full address dumps into `metadata`.
 - `products.category`, `products.is_active`
 - `cart_items.cart_id`
 - `addresses.customer_id`
+- `checkout_shipping.customer_id`
 - `orders.customer_id, orders.created_at desc`
 - `order_items.order_id`
 - `coupon_redemptions.coupon_id, coupon_redemptions.customer_id`
@@ -241,6 +262,7 @@ Helper: `is_admin()` returns true when the current `auth.uid()` has `profiles.ro
 | products | Select active products | Full manage |
 | carts / cart_items | CRUD own cart only | Read for support if needed; no silent customer impersonation in UI |
 | addresses | CRUD own addresses only | No customer address leakage |
+| checkout_shipping | CRUD own current shipping selection | No customer address leakage |
 | coupons | No direct table read of all codes; validation goes through the server | Full manage |
 | coupon_redemptions | Select own rows | Select all |
 | orders / order_items | Select own orders; cancel through server rules | Select all; status updates through protected actions |
