@@ -4,14 +4,15 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-003 authentication.** Students sign in with `Username1`–`Username30`, protected shop routes require a session, and instructors provision accounts with `npm run provision`.
+**Current status: US-004 product catalogue.** Signed-in students see nine seeded hardware products on `/products`. Instructors seed the catalogue with `npm run seed:products`.
 
 ## What this project includes
 
 - Next.js App Router application in JavaScript
 - Supabase PostgreSQL, Auth, and Row Level Security (from US-003)
 - Student login with 30 deterministic training accounts (from US-003)
-- Nine computer-hardware products and a full shopping-to-order journey (later stories)
+- Nine computer-hardware products on the signed-in catalogue page (from US-004)
+- Cart, checkout, and orders (later stories)
 - Simulated payment only; no real card processing
 - Admin/instructor console, QA reset, Playwright automation, and CI
 
@@ -28,6 +29,7 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 | [docs/decisions/architecture-decision-records.md](docs/decisions/architecture-decision-records.md) | Locked architecture decisions |
 | [docs/runbooks/account-setup.md](docs/runbooks/account-setup.md) | Git, GitHub, Supabase, and Vercel setup |
 | [docs/runbooks/account-provisioning.md](docs/runbooks/account-provisioning.md) | Student and admin account provisioning |
+| [docs/runbooks/catalogue-setup.md](docs/runbooks/catalogue-setup.md) | Product tables and catalogue seed |
 | [AGENTS.md](AGENTS.md) | Instructions for Cursor agents |
 
 ## Prerequisites
@@ -71,6 +73,12 @@ Auth integration checks, after `npm run provision` and `npm run dev`:
 
 ```bash
 npm run test:auth
+```
+
+Catalogue checks, after `npm run seed:products` and `npm run dev`:
+
+```bash
+npm run test:products
 ```
 
 GitHub Actions runs the same install, lint, and build steps on pull requests.

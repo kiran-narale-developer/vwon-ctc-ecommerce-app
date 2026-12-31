@@ -61,7 +61,31 @@ export default function SiteHeader({ session }) {
             ))}
             {session ? (
               <li className="session-item">
-                <span data-testid="header-username">{session.username}</span>
+                <span className="user-avatar-wrap">
+                  <span
+                    className="user-avatar"
+                    tabIndex={0}
+                    data-testid="header-avatar"
+                    aria-describedby="header-username"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="8" r="3.25" />
+                      <path d="M5.5 18.25c.7-3.1 3.2-4.75 6.5-4.75s5.8 1.65 6.5 4.75" />
+                    </svg>
+                  </span>
+                  <span
+                    id="header-username"
+                    className="user-avatar-tooltip"
+                    role="tooltip"
+                    data-testid="header-username"
+                  >
+                    {session.username}
+                  </span>
+                </span>
                 <LogoutButton />
               </li>
             ) : null}
