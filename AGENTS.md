@@ -8,7 +8,7 @@ Build and maintain the Vwon CTC E-commerce App as a realistic, training-safe pra
 
 ## Current phase
 
-US-008 coupon validation is in progress. Implement one user story per branch and one pull request per story. Do not start US-009 until US-008 is approved.
+US-009 checkout validation and simulated payment is in progress. Implement one user story per branch and one pull request per story. Do not start US-010 until US-009 is approved.
 
 ## Language and stack
 

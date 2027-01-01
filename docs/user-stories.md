@@ -155,6 +155,7 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 - Given Continue Shopping, when it renders, then the label is white.
 - Given Add to Cart, when the same product is added again, then quantity increases on one line.
 - Given a populated cart, when it renders, then image, name, unit price, quantity controls, line total, remove action, subtotal, discount, shipping, tax, and grand total are shown.
+- Given Checkout and Continue Shopping, when they render on the cart totals panel, then the two buttons sit side by side with visible space between them.
 - Given quantity controls, when they render, then they use `+` and `-` instead of Increase and Decrease.
 - Given quantity controls, when quantity is changed, then the minimum is one and the maximum is available stock.
 - Given refresh or re-login, when the same student returns, then the cart is still present.
@@ -179,7 +180,7 @@ A story is done only when acceptance criteria are met, relevant lint/build/tests
 **Acceptance criteria:**
 
 - Given the address book, when a student adds, edits, chooses, or deletes an address, then only that student's addresses change.
-- Given checkout, when shipping is entered, then the heading `Shipping details` is bold and recipient name, address line 1, optional line 2, city, state/region, postal code, and country are collected.
+- Given checkout, when shipping is entered, then the heading `Shipping details` is bold and recipient name, address line 1, city, state/region, postal code, and country are collected. Address line 2 is not shown on checkout.
 - Given the country field, when the student types, then the typed characters stay in the textbox, autosuggest shows matching countries, and keyboard selection works. There is no separate country dropdown.
 - Given a saved address, when it is selected, then checkout uses that address.
 - Given validation errors, when submit fails, then non-sensitive values are preserved and inline messages are accessible.
@@ -250,8 +251,11 @@ Worked example for one Vwon Wireless Mouse at ₹799.00:
 **Acceptance criteria:**
 
 - Given checkout, when the payment section renders, then it is labelled `Demo payment — no real money will be charged`.
+- Given a desktop checkout view, when the page loads, then Shipping details, Coupon code, and Payment sit side by side in that order, Payment is on the far right, and the three sections have the same height.
+- Given the payment section, when it renders, then Place Order and Back to cart sit side by side at the bottom.
 - Given the card number field, when digits are entered, then only 16 digits are accepted and extra digits are ignored.
 - Given dummy card `4111111111111111`, a future expiry, a 3-digit CVV, and a cardholder name, when format validation runs, then the form can proceed.
+- Given the expiry field, when `1230` is entered, then it is treated as `12/30`.
 - Given missing or invalid required fields, when Place Order is attempted, then accessible inline errors appear.
 - Given a validation error, when the form re-renders, then card number and CVV are not preserved.
 

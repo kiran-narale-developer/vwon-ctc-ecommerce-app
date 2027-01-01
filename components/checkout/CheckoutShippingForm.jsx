@@ -17,7 +17,6 @@ function formatAddress(address) {
   return [
     address.recipientName,
     address.line1,
-    address.line2,
     `${address.city}, ${address.stateRegion} ${address.postalCode}`,
     address.country,
   ]
@@ -88,7 +87,7 @@ export default function CheckoutShippingForm({
     setMessage("");
 
     const body =
-      selectedId !== "new" ? { addressId: selectedId } : values;
+      selectedId !== "new" ? { addressId: selectedId } : { ...values, line2: "" };
 
     try {
       const response = await fetch("/api/v1/checkout/shipping", {
@@ -154,6 +153,7 @@ export default function CheckoutShippingForm({
         errors={errors}
         onChange={updateField}
         idPrefix="checkout"
+        showLine2={false}
       />
 
       <button type="submit" data-testid="checkout-save-shipping" disabled={pending}>

@@ -350,6 +350,56 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           description: Cart is empty
+  /api/v1/checkout/payment:
+    post:
+      tags: [Orders]
+      summary: Validate demo payment fields without storing card data
+      operationId: validateCheckoutPayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cardholderName, cardNumber, expiry, cvv]
+              properties:
+                cardholderName:
+                  type: string
+                cardNumber:
+                  type: string
+                  description: Dummy card 4111111111111111. Extra digits are ignored.
+                expiry:
+                  type: string
+                  description: Future MM/YY. Four digits such as 1230 are treated as 12/30.
+                  example: 12/30
+                cvv:
+                  type: string
+      responses:
+        "200":
+          description: Demo payment format is valid. Full card number and CVV are not returned.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      method:
+                        type: string
+                        example: simulated_card
+                      result:
+                        type: string
+                        example: simulated_paid
+                      mask:
+                        type: string
+                        example: demo-card-****1111
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          description: Cart is empty
   /api/v1/coupons/apply:
     post:
       tags: [Coupons]
