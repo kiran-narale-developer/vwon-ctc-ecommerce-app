@@ -196,3 +196,13 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Decision:** Store uppercase coupon codes in `coupons`. Look up codes with the server secret key after trim and case-insensitive compare. Save the applied coupon on `carts.coupon_id`. Recalculate discount, shipping, and tax from current cart lines. Reject a second apply while a coupon is already on the cart. `coupon_redemptions` stays in US-010 with order creation.
 
 **Consequences:** `vwonctc`, `VWONCTC`, and padded codes apply the same 10% training discount. Invalid codes show the training error. Cart changes refresh totals from the server.
+
+## ADR-020 US-009 validates demo payment without storing card data
+
+**Status:** Accepted
+
+**Context:** US-009 needs a labelled demo payment form. Order creation belongs to US-010.
+
+**Decision:** Checkout shows Shipping details, Coupon code, and Payment side by side on a desktop view, with Payment on the far right and matching section heights. Checkout shipping does not show Address line 2. Place Order and Back to cart sit side by side at the bottom of Payment. The payment section shows `Demo payment — no real money will be charged`. Card number input keeps only 16 digits. Expiry digits such as `1230` are formatted as `12/30`. The dummy card `4111111111111111`, a future `MM/YY` expiry, a 3-digit CVV, and a cardholder name can pass format validation. Place Order validates those fields and returns only a mask such as `demo-card-****1111`. Full PAN and CVV are not stored or logged. Order creation stays in US-010.
+
+**Consequences:** Students can practise payment validation without real money. A failed Place Order clears card number and CVV.

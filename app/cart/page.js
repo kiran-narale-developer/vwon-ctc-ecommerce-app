@@ -102,12 +102,14 @@ async function CartContent() {
             <p className="cart-grand-total">
               Grand total <span data-testid="cart-grand-total">{formatInr(cart.totalPaise)}</span>
             </p>
-            <Link href="/checkout" className="checkout-link" data-testid="cart-checkout">
-              Checkout
-            </Link>
-            <Link href="/products" className="continue-shopping" data-testid="continue-shopping">
-              Continue Shopping
-            </Link>
+            <div className="cart-totals-actions">
+              <Link href="/checkout" className="checkout-link" data-testid="cart-checkout">
+                Checkout
+              </Link>
+              <Link href="/products" className="continue-shopping" data-testid="continue-shopping">
+                Continue Shopping
+              </Link>
+            </div>
           </aside>
         </div>
       )}

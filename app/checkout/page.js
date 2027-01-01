@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import BackNavigationGuard from "@/components/auth/BackNavigationGuard";
 import CheckoutCouponForm from "@/components/checkout/CheckoutCouponForm";
+import CheckoutPaymentForm from "@/components/checkout/CheckoutPaymentForm";
 import CheckoutShippingForm from "@/components/checkout/CheckoutShippingForm";
 import { getAuthenticatedCustomerId } from "@/lib/auth/customer";
 import { listCustomerAddresses } from "@/lib/addresses/queries";
@@ -66,10 +66,8 @@ async function CheckoutContent() {
           <p className="cart-grand-total">
             Grand total <span data-testid="checkout-grand-total">{formatInr(cart.totalPaise)}</span>
           </p>
-          <Link href="/cart" className="continue-shopping" data-testid="back-to-cart">
-            Back to cart
-          </Link>
         </aside>
+        <CheckoutPaymentForm />
       </div>
       )}
     </>

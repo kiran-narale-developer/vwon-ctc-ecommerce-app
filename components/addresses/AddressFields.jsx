@@ -16,10 +16,13 @@ export default function AddressFields({
   errors,
   onChange,
   idPrefix = "address",
+  showLine2 = true,
 }) {
+  const fields = showLine2 ? FIELDS : FIELDS.filter((field) => field.name !== "line2");
+
   return (
     <div className="address-fields">
-      {FIELDS.map((field) => {
+      {fields.map((field) => {
         const fieldId = `${idPrefix}-${field.name}`;
         const error = errors?.[field.name];
         return (

@@ -17,6 +17,7 @@
     "test:cart": "node scripts/test-cart.mjs",
     "test:addresses": "node scripts/test-addresses.mjs",
     "test:coupons": "node scripts/test-coupons.mjs",
+    "test:payment": "node scripts/test-payment.mjs",
     "provision": "node scripts/provision-accounts.mjs",
     "seed:products": "node scripts/seed-products.mjs"
   },
