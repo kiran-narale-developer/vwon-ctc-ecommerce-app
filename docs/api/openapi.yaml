@@ -449,7 +449,7 @@ paths:
   /api/v1/orders:
     get:
       tags: [Orders]
-      summary: List the signed-in customer's orders
+      summary: List the signed-in customer's orders with pagination
       operationId: listOrders
       parameters:
         - $ref: "#/components/parameters/Page"

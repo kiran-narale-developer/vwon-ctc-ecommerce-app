@@ -216,3 +216,13 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Decision:** Place Order posts dummy card fields and an `Idempotency-Key`. The server validates the card, reloads the cart, saved shipping, coupon, prices, and stock, then creates the order in `create_customer_order`. That function decrements stock, snapshots item and address fields, records coupon redemption, clears the cart, and returns the same order for a repeated key. Confirmation shows the snapshot and a masked demo card only.
 
 **Consequences:** A double-click creates one order. Empty carts, stale stock, and client totals cannot create a mismatched order.
+
+## ADR-022 US-011 lists only the signed-in student's orders
+
+**Status:** Accepted
+
+**Context:** US-011 needs a readable order history. US-010 created a short list so Order History was not a dead link.
+
+**Decision:** `/orders` shows the session customer's orders only, five per page, in a table. Each order is grouped with item image, name, quantity, price, date, status, total, View, and Cancel. View opens `/orders/[orderNumber]` with the heading `Order Summary`. Cancel asks for confirmation, then `cancel_customer_order` sets `Cancelled` and restores stock once for `Pending`, `Confirmed`, or `Processing` orders.
+
+**Consequences:** Another student's orders stay hidden. A second cancel does not restore stock twice.

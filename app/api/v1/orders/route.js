@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { getAuthenticatedCustomerId } from "@/lib/auth/customer";
 import { createOrderFromCheckout } from "@/lib/orders/create-order";
-import { listCustomerOrders } from "@/lib/orders/queries";
+import { listCustomerOrders, readHistoryPage } from "@/lib/orders/queries";
 
-export async function GET() {
+export async function GET(request) {
   const customerId = await getAuthenticatedCustomerId();
   if (!customerId) {
     return NextResponse.json(
@@ -17,13 +17,17 @@ export async function GET() {
     );
   }
 
+  const url = new URL(request.url);
+  const page = readHistoryPage(url.searchParams.get("page"));
+  const pageSize = url.searchParams.get("pageSize");
+
   try {
-    const orders = await listCustomerOrders(customerId);
+    const result = await listCustomerOrders(customerId, { page, pageSize });
     return NextResponse.json({
-      data: orders,
-      page: 1,
-      pageSize: orders.length,
-      total: orders.length,
+      data: result.orders,
+      page: result.page,
+      pageSize: result.pageSize,
+      total: result.total,
     });
   } catch {
     return NextResponse.json(

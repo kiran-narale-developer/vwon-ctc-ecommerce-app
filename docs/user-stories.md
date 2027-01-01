@@ -306,10 +306,11 @@ Worked example for one Vwon Wireless Mouse at ₹799.00:
 **Acceptance criteria:**
 
 - Given a student with no orders, when Order History opens, then an empty state is shown.
-- Given a student with orders, when history opens, then only that student's orders appear with Order ID, product image, product name, price, ordered date, View, and Cancel.
+- Given a student with orders, when history opens, then only that student's orders appear in a table with vertical and horizontal lines, plus Order ID, product image, product name, price, ordered date, View, and Cancel.
 - Given a multi-item order, when the row renders, then the order is grouped clearly and not duplicated ambiguously.
 - Given many orders, when history grows, then pagination or load-more is available.
 - Given history, when it renders, then status, quantity, and total amount are visible.
+- Given View, when the next screen opens, then the heading is `Order Summary`.
 
 **Negative cases:** Another student's orders never appear.
 
