@@ -20,6 +20,7 @@
     "test:payment": "node scripts/test-payment.mjs",
     "test:orders": "node scripts/test-orders.mjs",
     "test:order-history": "node scripts/test-order-history.mjs",
+    "test:order-summary": "node scripts/test-order-summary.mjs",
     "provision": "node scripts/provision-accounts.mjs",
     "seed:products": "node scripts/seed-products.mjs"
   },

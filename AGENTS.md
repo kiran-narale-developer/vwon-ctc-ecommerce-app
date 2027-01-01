@@ -8,7 +8,7 @@ Build and maintain the Vwon CTC E-commerce App as a realistic, training-safe pra
 
 ## Current phase
 
-US-011 order history is in progress. Implement one user story per branch and one pull request per story. Do not start US-012 until US-011 is approved.
+US-012 order summary and cancellation is in progress. Implement one user story per branch and one pull request per story. Do not start US-013 until US-012 is approved.
 
 ## Language and stack
 

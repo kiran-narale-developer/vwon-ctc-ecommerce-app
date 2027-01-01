@@ -5,6 +5,12 @@ import BackNavigationGuard from "@/components/auth/BackNavigationGuard";
 import CancelOrderButton from "@/components/orders/CancelOrderButton";
 import { getAuthenticatedCustomerId } from "@/lib/auth/customer";
 import { getCustomerOrder } from "@/lib/orders/queries";
+import {
+  cancelRefusalReason,
+  displayPaymentStatus,
+  formatShippingAddress,
+  orderCanCancel,
+} from "@/lib/orders/status";
 import { displayPaymentMask } from "@/lib/payments/validate";
 import { formatInr } from "@/lib/products/catalogue";
 
@@ -51,20 +57,29 @@ async function OrderDetailContent({ params }) {
     notFound();
   }
 
+  const refusalReason = cancelRefusalReason(order.status);
+
   return (
     <>
       <BackNavigationGuard />
       <h1>Order Summary</h1>
       <section className="order-confirmation" data-testid="order-detail">
         <p>
-          Order number: <strong>{order.orderNumber}</strong>
+          Order number: <strong data-testid="summary-order-number">{order.orderNumber}</strong>
         </p>
-        <p>Date: {formatOrderDate(order.createdAt)}</p>
-        <p>Status: {order.status}</p>
-        <p>Payment: {displayPaymentMask(order.paymentMask)}</p>
+        <p>
+          Date: <span data-testid="summary-order-date">{formatOrderDate(order.createdAt)}</span>
+        </p>
+        <p>
+          Status: <span data-testid="summary-order-status">{order.status}</span>
+        </p>
+        <p data-testid="summary-payment-status">
+          Payment status: {displayPaymentStatus(order.paymentStatus)}
+        </p>
+        <p data-testid="summary-payment-mask">Payment: {displayPaymentMask(order.paymentMask)}</p>
         <ul className="order-confirmation-items">
           {order.items.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} data-testid={`summary-item-${item.sku}`}>
               <span>Product: {item.name}</span>
               <span>Qty: {item.quantity}</span>
               <span>Price: {formatInr(item.unitPricePaise)}</span>
@@ -72,11 +87,32 @@ async function OrderDetailContent({ params }) {
             </li>
           ))}
         </ul>
-        <p>Subtotal: {formatInr(order.subtotalPaise)}</p>
-        <p>Discount: {formatInr(order.discountPaise)}</p>
-        <p>Shipping: {formatInr(order.shippingPaise)}</p>
-        <p>Tax: {formatInr(order.taxPaise)}</p>
-        <p className="cart-grand-total">Grand total: {formatInr(order.totalPaise)}</p>
+        <p>
+          Subtotal: <span data-testid="summary-subtotal">{formatInr(order.subtotalPaise)}</span>
+        </p>
+        <p>
+          Coupon: <span data-testid="summary-coupon">{order.couponCode || "None"}</span>
+        </p>
+        <p>
+          Discount: <span data-testid="summary-discount">{formatInr(order.discountPaise)}</span>
+        </p>
+        <p>
+          Shipping: <span data-testid="summary-shipping">{formatInr(order.shippingPaise)}</span>
+        </p>
+        <p>
+          Tax: <span data-testid="summary-tax">{formatInr(order.taxPaise)}</span>
+        </p>
+        <p className="cart-grand-total">
+          Grand total: <span data-testid="summary-total">{formatInr(order.totalPaise)}</span>
+        </p>
+        <p data-testid="summary-shipping-address">
+          Shipping address: {formatShippingAddress(order.shipping)}
+        </p>
+        {orderCanCancel(order.status) ? null : (
+          <p className="product-feedback is-error" data-testid="summary-cancel-reason" role="status">
+            {refusalReason}
+          </p>
+        )}
         <div className="order-history-actions">
           <Link href="/orders" className="continue-shopping" data-testid="back-to-order-history">
             Order History
