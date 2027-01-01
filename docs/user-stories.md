@@ -256,14 +256,14 @@ Worked example for one Vwon Wireless Mouse at ₹799.00:
 - Given the card number field, when digits are entered, then only 16 digits are accepted and extra digits are ignored.
 - Given dummy card `4111111111111111`, a future expiry, a 3-digit CVV, and a cardholder name, when format validation runs, then the form can proceed.
 - Given the expiry field, when `1230` is entered, then it is treated as `12/30`.
-- Given missing or invalid required fields, when Place Order is attempted, then accessible inline errors appear.
-- Given a validation error, when the form re-renders, then card number and CVV are not preserved.
+- Given missing or invalid required fields, when Place Order is attempted, then accessible inline errors appear in red.
+- Given a validation error on another payment field, when Place Order is attempted, then the entered card number stays in the Card number field.
 
 **Negative cases:** Real payment gateways are not called. Full PAN and CVV are not stored or logged.
 
 **Security notes:** Document sample dummy values. Do not imply bank authorization.
 
-**Test notes:** Digit limit, required fields, dummy success path, sensitive-field clearing.
+**Test notes:** Digit limit, required fields, dummy success path, card number kept after a validation error on another field.
 
 **Completion evidence:** Checkout screenshots, payment helper unit tests.
 
@@ -278,8 +278,11 @@ Worked example for one Vwon Wireless Mouse at ₹799.00:
 **Acceptance criteria:**
 
 - Given a valid checkout, when Place Order is submitted, then the server verifies authentication, cart, prices, stock, shipping, coupon, and totals before creating the order.
+- Given success, when confirmation loads, then the heading is `Your order placed successfully. Thank you.`
 - Given success, when confirmation loads, then it shows a unique order number, date, status, items, quantities, prices, discount, shipping, tax, final total, and shipping summary.
-- Given confirmation, when payment information is shown, then only a masked demo indicator appears.
+- Given confirmation labels and values, when the page renders, then a colon sits between each parameter and its value, for example `Order number: VWON-2027-000005`.
+- Given confirmation, when payment information is shown, then only a masked indicator appears, for example `Payment: ****1111`.
+- Given confirmation items, when the page renders, then Product, Qty, Price, and Line total appear one below the other.
 - Given confirmation, when Order History is clicked, then `/orders` opens.
 - Given a double-click or retry with the same idempotency key, when the request is repeated, then only one order exists.
 - Given Place Order, when submission is in progress, then the button is disabled and progress is shown.

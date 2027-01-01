@@ -474,7 +474,18 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateOrderRequest"
+              type: object
+              required: [cardholderName, cardNumber, expiry, cvv]
+              properties:
+                cardholderName:
+                  type: string
+                cardNumber:
+                  type: string
+                expiry:
+                  type: string
+                cvv:
+                  type: string
+              description: Dummy card fields are validated and never stored. Totals and shipping come from the server.
       responses:
         "201":
           description: Order created
