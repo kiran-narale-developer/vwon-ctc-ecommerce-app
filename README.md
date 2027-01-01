@@ -4,7 +4,7 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-010 order creation and confirmation.** Signed-in students can place a demo order and open a Thank You page. No real money is charged.
+**Current status: US-011 order history.** Signed-in students can review only their own orders, open View, and cancel an eligible order.
 
 ## What this project includes
 
@@ -18,7 +18,8 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 - Coupon validation and server discount calculation (from US-008)
 - Demo payment validation with dummy card details (from US-009)
 - Order creation, confirmation, and a basic order history link (from US-010)
-- Full order history, cancel, and admin (later stories)
+- Paginated order history table with View, Order Summary, and Cancel (from US-011)
+- Order summary refinements and admin (later stories)
 - Simulated payment only; no real card processing
 - Admin/instructor console, QA reset, Playwright automation, and CI
 
@@ -41,6 +42,7 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 | [docs/runbooks/coupon-setup.md](docs/runbooks/coupon-setup.md) | Coupon tables and checkout discount |
 | [docs/runbooks/payment-setup.md](docs/runbooks/payment-setup.md) | Demo payment checks |
 | [docs/runbooks/order-setup.md](docs/runbooks/order-setup.md) | Order tables and Place Order checks |
+| [docs/runbooks/order-history-setup.md](docs/runbooks/order-history-setup.md) | Order history, View, and Cancel checks |
 | [AGENTS.md](AGENTS.md) | Instructions for Cursor agents |
 
 ## Prerequisites
@@ -96,6 +98,7 @@ npm run test:addresses
 npm run test:coupons
 npm run test:payment
 npm run test:orders
+npm run test:order-history
 ```
 
 GitHub Actions runs the same install, lint, and build steps on pull requests.
@@ -117,4 +120,4 @@ Playwright and unit/API tests arrive in later stories. US-001 evidence is lint a
 
 ## Next step
 
-US-010: order creation and confirmation. Apply `supabase/migrations/202701010001_orders.sql` before Place Order checks.
+US-011: order history. Apply `supabase/migrations/202701010002_order_cancel.sql` before Cancel checks.
