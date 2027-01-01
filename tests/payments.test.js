@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   DEMO_CARD_NUMBER,
   clearSensitivePaymentFields,
+  displayPaymentMask,
   formatExpiry,
   limitCardNumber,
   readPaymentInput,
@@ -61,7 +62,12 @@ test("rejects an expired card and a short CVV", () => {
   assert.equal(result.errors.cvv, "CVV must be 3 digits.");
 });
 
-test("clears card number and CVV after a validation error", () => {
+test("shows the masked card without the demo-card prefix", () => {
+  assert.equal(displayPaymentMask("demo-card-****1111"), "****1111");
+  assert.equal(displayPaymentMask("****1111"), "****1111");
+});
+
+test("clears card number and CVV in the sensitive-field helper", () => {
   const cleared = clearSensitivePaymentFields({
     cardholderName: "Username1",
     cardNumber: DEMO_CARD_NUMBER,

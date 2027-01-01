@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   DEMO_PAYMENT_LABEL,
-  clearSensitivePaymentFields,
   digitsOnly,
   formatExpiry,
   limitCardNumber,
@@ -20,6 +20,12 @@ const EMPTY_PAYMENT = {
 };
 
 export default function CheckoutPaymentForm() {
+  const router = useRouter();
+  const idempotencyKey = useRef(
+    typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : "checkout-order-key",
+  );
   const [values, setValues] = useState(EMPTY_PAYMENT);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
@@ -47,35 +53,34 @@ export default function CheckoutPaymentForm() {
     const local = validatePayment(readPaymentInput(values));
     if (!local.ok) {
       setErrors(local.errors);
-      setValues((current) => clearSensitivePaymentFields(current));
       setPending(false);
       return;
     }
 
     try {
-      const response = await fetch("/api/v1/checkout/payment", {
+      const response = await fetch("/api/v1/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": idempotencyKey.current,
+        },
         body: JSON.stringify(values),
       });
       const payload = await response.json();
 
       if (!response.ok) {
         setErrors(payload?.error?.fields || {});
-        setValues((current) => clearSensitivePaymentFields(current));
         setMessage(payload?.error?.message || "Check the demo payment fields and try again.");
+        setPending(false);
         return;
       }
 
       setErrors({});
-      setValues((current) => clearSensitivePaymentFields(current));
-      setMessage(
-        `Demo payment details are valid (${payload.data.mask}). No real money will be charged.`,
-      );
+      window.dispatchEvent(new Event("cart-updated"));
+      router.push(`/checkout/confirmation/${payload.data.orderNumber}`);
+      router.refresh();
     } catch {
-      setValues((current) => clearSensitivePaymentFields(current));
-      setMessage("Demo payment could not be checked.");
-    } finally {
+      setMessage("The order could not be placed.");
       setPending(false);
     }
   }
@@ -166,14 +171,14 @@ export default function CheckoutPaymentForm() {
       </div>
 
       {message ? (
-        <p className="product-feedback" role="status" data-testid="payment-message">
+        <p className="product-feedback is-error" role="alert" data-testid="payment-message">
           {message}
         </p>
       ) : null}
 
       <div className="checkout-payment-actions">
         <button type="submit" data-testid="place-order" disabled={pending}>
-          Place Order
+          {pending ? "Placing order..." : "Place Order"}
         </button>
         <Link href="/cart" className="continue-shopping" data-testid="back-to-cart">
           Back to cart

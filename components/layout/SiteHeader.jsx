@@ -13,6 +13,7 @@ export default function SiteHeader({ session, cartItemCount = 0 }) {
     ? [
         { href: "/products", label: "Products" },
         { href: "/account/addresses", label: "Addresses" },
+        { href: "/orders", label: "Orders" },
       ]
     : [{ href: "/login", label: "Login" }];
 

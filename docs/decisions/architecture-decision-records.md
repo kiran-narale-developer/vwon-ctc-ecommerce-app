@@ -205,4 +205,14 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 
 **Decision:** Checkout shows Shipping details, Coupon code, and Payment side by side on a desktop view, with Payment on the far right and matching section heights. Checkout shipping does not show Address line 2. Place Order and Back to cart sit side by side at the bottom of Payment. The payment section shows `Demo payment — no real money will be charged`. Card number input keeps only 16 digits. Expiry digits such as `1230` are formatted as `12/30`. The dummy card `4111111111111111`, a future `MM/YY` expiry, a 3-digit CVV, and a cardholder name can pass format validation. Place Order validates those fields and returns only a mask such as `demo-card-****1111`. Full PAN and CVV are not stored or logged. Order creation stays in US-010.
 
-**Consequences:** Students can practise payment validation without real money. A failed Place Order clears card number and CVV.
+**Consequences:** Students can practise payment validation without real money. Full PAN and CVV stay off the server store. A validation error on another field keeps the entered card number so the student can correct the missing value.
+
+## ADR-021 US-010 creates one confirmed order from server checkout state
+
+**Status:** Accepted
+
+**Context:** US-010 needs Place Order to create a training order. The browser must not supply totals, stock, or payment success.
+
+**Decision:** Place Order posts dummy card fields and an `Idempotency-Key`. The server validates the card, reloads the cart, saved shipping, coupon, prices, and stock, then creates the order in `create_customer_order`. That function decrements stock, snapshots item and address fields, records coupon redemption, clears the cart, and returns the same order for a repeated key. Confirmation shows the snapshot and a masked demo card only.
+
+**Consequences:** A double-click creates one order. Empty carts, stale stock, and client totals cannot create a mismatched order.

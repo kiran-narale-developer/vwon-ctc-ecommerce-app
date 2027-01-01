@@ -4,7 +4,7 @@ Practice website for Vwon CTC Students.
 
 This repository is the training e-commerce application for Vwon Corporate Training Centre (Vwon CTC), Panvel, Navi Mumbai, Maharashtra, India. Students use it to practise JavaScript, Playwright, API testing, agentic AI, and harness engineering.
 
-**Current status: US-009 checkout validation and simulated payment.** Signed-in students can enter dummy card details on checkout. No real money is charged.
+**Current status: US-010 order creation and confirmation.** Signed-in students can place a demo order and open a Thank You page. No real money is charged.
 
 ## What this project includes
 
@@ -17,7 +17,8 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 - Address book and checkout shipping details (from US-007)
 - Coupon validation and server discount calculation (from US-008)
 - Demo payment validation with dummy card details (from US-009)
-- Orders (later stories)
+- Order creation, confirmation, and a basic order history link (from US-010)
+- Full order history, cancel, and admin (later stories)
 - Simulated payment only; no real card processing
 - Admin/instructor console, QA reset, Playwright automation, and CI
 
@@ -39,6 +40,7 @@ This repository is the training e-commerce application for Vwon Corporate Traini
 | [docs/runbooks/address-setup.md](docs/runbooks/address-setup.md) | Address tables and checkout shipping |
 | [docs/runbooks/coupon-setup.md](docs/runbooks/coupon-setup.md) | Coupon tables and checkout discount |
 | [docs/runbooks/payment-setup.md](docs/runbooks/payment-setup.md) | Demo payment checks |
+| [docs/runbooks/order-setup.md](docs/runbooks/order-setup.md) | Order tables and Place Order checks |
 | [AGENTS.md](AGENTS.md) | Instructions for Cursor agents |
 
 ## Prerequisites
@@ -93,6 +95,7 @@ npm run test:cart
 npm run test:addresses
 npm run test:coupons
 npm run test:payment
+npm run test:orders
 ```
 
 GitHub Actions runs the same install, lint, and build steps on pull requests.
@@ -114,4 +117,4 @@ Playwright and unit/API tests arrive in later stories. US-001 evidence is lint a
 
 ## Next step
 
-US-003: Supabase authentication, student login, logout, and protected routes.
+US-010: order creation and confirmation. Apply `supabase/migrations/202701010001_orders.sql` before Place Order checks.
