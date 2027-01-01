@@ -226,3 +226,13 @@ These decisions were locked in Phase 0. Later stories may amend them only with a
 **Decision:** `/orders` shows the session customer's orders only, five per page, in a table. Each order is grouped with item image, name, quantity, price, date, status, total, View, and Cancel. View opens `/orders/[orderNumber]` with the heading `Order Summary`. Cancel asks for confirmation, then `cancel_customer_order` sets `Cancelled` and restores stock once for `Pending`, `Confirmed`, or `Processing` orders.
 
 **Consequences:** Another student's orders stay hidden. A second cancel does not restore stock twice.
+
+## ADR-023 US-012 Order Summary uses snapshot fields and server cancel rules
+
+**Status:** Accepted
+
+**Context:** US-012 needs a complete owned-order summary and safe cancellation. US-011 already opened View and Cancel from history.
+
+**Decision:** `/orders/[orderNumber]` shows the stored snapshot only: items, prices, totals, coupon, shipping address, masked card, and simulated payment status. Cancel remains available for `Pending`, `Confirmed`, and `Processing` because US-010 creates `Confirmed` orders. `Shipped`, `Delivered`, `Cancelled`, and `Failed` refuse cancel with a reason. A later catalogue price change does not rewrite old order prices.
+
+**Consequences:** Students can review the purchase as it was placed. Ineligible cancel attempts fail on the server even if the browser is altered.

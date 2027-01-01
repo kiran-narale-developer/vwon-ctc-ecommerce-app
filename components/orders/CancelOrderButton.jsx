@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { cancelRefusalReason, orderCanCancel } from "@/lib/orders/status";
 
 export default function CancelOrderButton({ orderNumber, status }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
-  const canCancel = status === "Pending" || status === "Confirmed" || status === "Processing";
+  const canCancel = orderCanCancel(status);
+  const refusalReason = cancelRefusalReason(status);
 
   async function handleCancel() {
     const confirmed = window.confirm(`Cancel order ${orderNumber}?`);
@@ -42,6 +44,7 @@ export default function CancelOrderButton({ orderNumber, status }) {
         className="order-cancel"
         data-testid={`order-cancel-${orderNumber}`}
         disabled
+        title={refusalReason}
       >
         Cancel
       </button>

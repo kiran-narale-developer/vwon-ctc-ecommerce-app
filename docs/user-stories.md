@@ -331,7 +331,7 @@ Worked example for one Vwon Wireless Mouse at ₹799.00:
 **Acceptance criteria:**
 
 - Given View, when summary opens, then it shows order number, date, status, items, quantities, unit and line prices, subtotal, coupon/discount, shipping, tax, grand total, shipping address, and simulated payment status.
-- Given `Pending` or `Processing`, when Cancel is confirmed, then the server sets `Cancelled` and restores inventory once.
+- Given `Pending`, `Confirmed`, or `Processing`, when Cancel is confirmed, then the server sets `Cancelled` and restores inventory once.
 - Given `Shipped`, `Delivered`, `Cancelled`, or `Failed`, when Cancel is attempted, then the action is refused with a reason.
 - Given a later catalogue price change, when an old order is viewed, then snapshot prices remain unchanged.
 
